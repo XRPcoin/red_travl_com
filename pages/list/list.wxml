@@ -1,0 +1,45 @@
+<view class="filter-section">
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="filter-item {{currentCategory === 'all' ? 'active' : ''}}" bindtap="filterByCategory" data-category="all">
+      <text class="filter-icon">🏠</text>
+      <text class="filter-text">全部</text>
+    </view>
+    <view class="filter-item {{currentCategory === 'red' ? 'active' : ''}}" bindtap="filterByCategory" data-category="red">
+      <text class="filter-icon">🔴</text>
+      <text class="filter-text">红色景点</text>
+    </view>
+    <view class="filter-item {{currentCategory === 'folk' ? 'active' : ''}}" bindtap="filterByCategory" data-category="folk">
+      <text class="filter-icon">🎭</text>
+      <text class="filter-text">非遗民俗</text>
+    </view>
+    <view class="filter-item {{currentCategory === 'eco' ? 'active' : ''}}" bindtap="filterByCategory" data-category="eco">
+      <text class="filter-icon">🌿</text>
+      <text class="filter-text">生态乡村</text>
+    </view>
+  </scroll-view>
+</view>
+
+<scroll-view scroll-y class="list-container">
+  <view class="site-card" wx:for="{{filteredSites}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+    <view class="card-img-wrap">
+      <image src="{{item.img}}" class="card-img" mode="aspectFill"></image>
+      <view class="card-type-tag">{{item.tag}}</view>
+    </view>
+    <view class="card-content">
+      <text class="card-title">{{item.name}}</text>
+      <text class="card-desc">{{item.description}}</text>
+      <view class="card-highlight">
+        <text class="highlight-icon">✨</text>
+        <text class="highlight-text">{{item.highlight}}</text>
+      </view>
+      <view class="card-action">
+        <text>查看详情</text>
+        <text class="action-arrow">→</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="list-footer">
+    <text>已展示全部 {{filteredSites.length}} 个景点</text>
+  </view>
+</scroll-view>

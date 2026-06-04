@@ -1,0 +1,262 @@
+.route-header {
+  position: relative;
+  height: 320rpx;
+  overflow: hidden;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.header-img {
+  width: 100%;
+  height: 100%;
+}
+
+.header-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(199, 44, 65, 0.9) 0%, rgba(199, 44, 65, 0.7) 100%);
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+  padding: 120rpx 40rpx 40rpx;
+  color: #fff;
+}
+
+.header-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.header-subtitle {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.filter-tabs {
+  display: flex;
+  background: #fff;
+  padding: 20rpx;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab-item {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  background: #c72c41;
+  color: #fff;
+}
+
+.route-list {
+  padding: 0 20rpx;
+}
+
+.route-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+}
+
+.card-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 120rpx;
+  gap: 16rpx;
+}
+
+.difficulty-badge {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.difficulty-badge.easy {
+  background: #28a745;
+  color: #fff;
+}
+
+.difficulty-badge.medium {
+  background: #ffc107;
+  color: #333;
+}
+
+.difficulty-badge.hard {
+  background: #dc3545;
+  color: #fff;
+}
+
+.route-icon {
+  font-size: 48rpx;
+}
+
+.card-center {
+  flex: 1;
+  padding: 0 20rpx;
+}
+
+.route-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.route-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.route-stats {
+  display: flex;
+  gap: 30rpx;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-icon {
+  font-size: 24rpx;
+}
+
+.stat-text {
+  font-size: 24rpx;
+  color: #888;
+}
+
+.card-right {
+  width: 60rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+.section {
+  padding: 30rpx 20rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.recommend-card {
+  background: linear-gradient(135deg, #c72c41, #dc3545);
+  border-radius: 24rpx;
+  padding: 30rpx;
+  color: #fff;
+}
+
+.recommend-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.recommend-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.recommend-tag {
+  padding: 6rpx 16rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+.recommend-content {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.recommend-img {
+  width: 200rpx;
+  height: 150rpx;
+  border-radius: 16rpx;
+}
+
+.recommend-info {
+  flex: 1;
+}
+
+.recommend-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.recommend-desc {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.9;
+  margin-bottom: 16rpx;
+}
+
+.recommend-highlights {
+  display: flex;
+  gap: 12rpx;
+}
+
+.highlight {
+  padding: 4rpx 14rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 16rpx;
+  font-size: 22rpx;
+}
+
+.recommend-action {
+  text-align: center;
+  padding: 20rpx;
+  background: rgba(255,255,255,0.2);
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}

@@ -1,0 +1,49 @@
+<view wx:if="{{product}}" class="detail-container">
+  <image class="detail-image" src="{{product.image}}" mode="widthFix" />
+  
+  <view class="detail-info">
+    <view class="price-section">
+      <text class="price-symbol">¥</text>
+      <text class="price">{{product.price}}</text>
+      <text class="original-price">¥{{product.originalPrice}}</text>
+      <view class="sales-tag">
+        <text>已售{{product.sales}}</text>
+      </view>
+    </view>
+    
+    <view class="name-section">
+      <text class="product-name">{{product.name}}</text>
+    </view>
+    
+    <view class="desc-section">
+      <text class="product-desc">{{product.description}}</text>
+    </view>
+  </view>
+
+  <view class="quantity-section">
+    <text class="label">购买数量</text>
+    <view class="quantity-control">
+      <view class="control-btn" bindtap="decreaseQuantity">
+        <text>-</text>
+      </view>
+      <text class="quantity-value">{{quantity}}</text>
+      <view class="control-btn" bindtap="increaseQuantity">
+        <text>+</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="cart-btn" bindtap="goToCart">
+      <text class="cart-icon">🛒</text>
+      <view wx:if="{{cartCount > 0}}" class="cart-badge">{{cartCount}}</view>
+      <text>购物车</text>
+    </view>
+    <view class="add-btn" bindtap="addToCart">
+      <text>加入购物车</text>
+    </view>
+    <view class="buy-btn">
+      <text>立即购买</text>
+    </view>
+  </view>
+</view>

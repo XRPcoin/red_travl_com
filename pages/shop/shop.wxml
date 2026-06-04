@@ -1,0 +1,65 @@
+<view class="shop-container">
+  <view class="shop-header">
+    <view class="shop-title">
+      <text class="title-icon">🎁</text>
+      <text>长征源文创商城</text>
+    </view>
+    <view class="cart-btn" bindtap="goToCart">
+      <text class="cart-icon">🛒</text>
+      <view wx:if="{{cartCount > 0}}" class="cart-badge">{{cartCount}}</view>
+    </view>
+  </view>
+
+  <view class="category-scroll">
+    <scroll-view scroll-x class="category-scroll-view">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        class="category-item {{currentCategory === item.id ? 'active' : ''}}"
+        data-category="{{item.id}}"
+        bindtap="switchCategory"
+      >
+        <text class="category-icon">{{item.icon}}</text>
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <scroll-view scroll-y class="products-scroll">
+    <view class="products-grid">
+      <view 
+        wx:for="{{filteredProducts}}" 
+        wx:key="id"
+        class="product-card"
+        data-id="{{item.id}}"
+        bindtap="goToDetail"
+      >
+        <view class="product-image-wrap">
+          <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="product-tag">热销</view>
+        </view>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <view class="product-price-row">
+            <view class="price-wrap">
+              <text class="price-symbol">¥</text>
+              <text class="product-price">{{item.price}}</text>
+              <text class="product-original-price">¥{{item.originalPrice}}</text>
+            </view>
+            <view class="sales-info">
+              <text class="sales-text">已售{{item.sales}}</text>
+            </view>
+          </view>
+        </view>
+        <view 
+          class="add-cart-btn"
+          data-id="{{item.id}}"
+          bindtap="addToCart"
+          catchtap="true"
+        >
+          <text class="add-icon">+</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

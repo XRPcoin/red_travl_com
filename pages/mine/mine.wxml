@@ -1,0 +1,162 @@
+<view class="user-section">
+  <view class="user-bg">
+    <image src="https://picsum.photos/750/300?user-bg" class="bg-img" mode="aspectFill"></image>
+    <view class="bg-overlay"></view>
+  </view>
+  <view class="user-card">
+    <view class="avatar-wrap">
+      <image src="https://picsum.photos/150/150?team" class="avatar"></image>
+      <view class="level-badge">Lv.{{level}}</view>
+    </view>
+    <view class="user-info">
+      <text class="team-name">长征源·先锋队</text>
+      <text class="slogan">重走长征源，初心在于都</text>
+    </view>
+    <view class="score-wrap">
+      <view class="score-card">
+        <text class="score-value">{{score}}</text>
+        <text class="score-label">总积分</text>
+      </view>
+      <view class="divider"></view>
+      <view class="check-card">
+        <text class="check-value">{{checkCount}}</text>
+        <text class="check-label">打卡数</text>
+      </view>
+      <view class="divider"></view>
+      <view class="badge-card">
+        <text class="badge-value">{{badgeCount}}</text>
+        <text class="badge-label">徽章</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-header">
+    <text class="section-title">🏅 我的成就</text>
+    <text class="section-more" bindtap="showAllAchievements">查看全部 →</text>
+  </view>
+  <view class="achievement-grid">
+    <view class="achievement-item {{item.unlocked ? '' : 'locked'}}" wx:for="{{achievements}}" wx:key="id">
+      <view class="achievement-icon">{{item.icon}}</view>
+      <text class="achievement-name">{{item.name}}</text>
+      <text class="achievement-desc">{{item.desc}}</text>
+      <view wx:if="{{item.unlocked}}" class="achievement-status">
+        <text>已解锁</text>
+      </view>
+      <view wx:else class="achievement-status locked">
+        <text>{{item.progress}}/{{item.target}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-header">
+    <text class="section-title">❤️ 我的收藏</text>
+    <text class="section-more">{{favorites.length}}个收藏</text>
+  </view>
+  <view wx:if="{{favorites.length > 0}}" class="favorite-list">
+    <view class="favorite-item" wx:for="{{favoriteList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <image src="{{item.img}}" class="favorite-img" mode="aspectFill"></image>
+      <view class="favorite-info">
+        <text class="favorite-name">{{item.name}}</text>
+        <text class="favorite-tag">{{item.tag}}</text>
+      </view>
+      <text class="favorite-arrow">→</text>
+    </view>
+  </view>
+  <view wx:else class="empty-state">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无收藏</text>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-header">
+    <text class="section-title">📝 近期打卡</text>
+  </view>
+  <view wx:if="{{checkList.length > 0}}" class="checkin-list">
+    <view class="checkin-item" wx:for="{{checkList}}" wx:key="id">
+      <view class="checkin-dot"></view>
+      <view class="checkin-info">
+        <text class="checkin-name">{{item.name}}</text>
+        <text class="checkin-time">{{item.time}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty-state">
+    <text class="empty-icon">📍</text>
+    <text class="empty-text">暂无打卡记录</text>
+  </view>
+</view>
+
+<view class="section">
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goRoute">
+      <view class="menu-icon">🗺️</view>
+      <text class="menu-text">路线规划</text>
+      <text class="menu-arrow">→</text>
+    </view>
+    <view class="menu-item" bindtap="showRanking">
+      <view class="menu-icon">📊</view>
+      <text class="menu-text">积分排行</text>
+      <text class="menu-arrow">→</text>
+    </view>
+    <view class="menu-item" bindtap="showFeedback">
+      <view class="menu-icon">💬</view>
+      <text class="menu-text">意见反馈</text>
+      <text class="menu-arrow">→</text>
+    </view>
+    <view class="menu-item" bindtap="showAbout">
+      <view class="menu-icon">ℹ️</view>
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">→</text>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{feedbackVisible}}" class="feedback-modal" bindtap="closeFeedback">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">💬 意见反馈</text>
+      <view class="modal-close" bindtap="closeFeedback">✕</view>
+    </view>
+    
+    <view class="modal-body">
+      <view class="feedback-section">
+        <text class="section-label">反馈类型</text>
+        <view class="type-grid">
+          <view class="type-item {{feedbackType === 'suggest' ? 'active' : ''}}" bindtap="selectFeedbackType" data-type="suggest">
+            <text>💡 功能建议</text>
+          </view>
+          <view class="type-item {{feedbackType === 'bug' ? 'active' : ''}}" bindtap="selectFeedbackType" data-type="bug">
+            <text>🐛 问题反馈</text>
+          </view>
+          <view class="type-item {{feedbackType === 'complaint' ? 'active' : ''}}" bindtap="selectFeedbackType" data-type="complaint">
+            <text>📢 投诉建议</text>
+          </view>
+          <view class="type-item {{feedbackType === 'other' ? 'active' : ''}}" bindtap="selectFeedbackType" data-type="other">
+            <text>📝 其他</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="feedback-section">
+        <text class="section-label">反馈内容</text>
+        <textarea class="content-input" placeholder="请详细描述您的意见或建议..." value="{{feedbackContent}}" bindinput="inputContent"></textarea>
+      </view>
+      
+      <view class="feedback-section">
+        <text class="section-label">联系方式（选填）</text>
+        <input class="contact-input" placeholder="手机号或微信号" value="{{feedbackContact}}" bindinput="inputContact"></input>
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <view class="submit-btn" bindtap="submitFeedback">
+        <text>提交反馈</text>
+      </view>
+    </view>
+  </view>
+</view>

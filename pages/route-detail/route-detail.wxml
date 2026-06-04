@@ -1,0 +1,92 @@
+<view class="detail-header">
+  <image src="https://picsum.photos/750/400?detail-header" class="header-img" mode="aspectFill"></image>
+  <view class="header-overlay"></view>
+  <view class="header-content">
+    <view class="difficulty-badge {{current.level}}">
+      <text>{{current.difficulty}}</text>
+    </view>
+    <text class="route-name">{{current.name}}</text>
+    <text class="route-desc">{{current.description}}</text>
+  </view>
+</view>
+
+<view class="stats-bar">
+  <view class="stat-card">
+    <text class="stat-icon">⏱️</text>
+    <text class="stat-value">{{current.duration}}</text>
+    <text class="stat-label">游玩时长</text>
+  </view>
+  <view class="stat-card">
+    <text class="stat-icon">🏃</text>
+    <text class="stat-value">{{current.distance}}</text>
+    <text class="stat-label">总距离</text>
+  </view>
+  <view class="stat-card">
+    <text class="stat-icon">📍</text>
+    <text class="stat-value">{{current.sites}}</text>
+    <text class="stat-label">景点数</text>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-header">
+    <text class="section-title">🚩 行程路线</text>
+  </view>
+  
+  <view class="route-map">
+    <view class="map-line"></view>
+    <view class="map-points">
+      <view class="map-point" wx:for="{{current.sitesDetail}}" wx:key="index">
+        <view class="point-dot {{index === 0 ? 'start' : ''}} {{index === current.sitesDetail.length - 1 ? 'end' : ''}}">
+          <text>{{index + 1}}</text>
+        </view>
+        <view class="point-info">
+          <text class="point-name">{{item}}</text>
+          <text class="point-order">第{{index + 1}}站</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-header">
+    <text class="section-title">📋 行程安排</text>
+  </view>
+  
+  <view class="schedule-list">
+    <view class="schedule-item" wx:for="{{current.schedule}}" wx:key="index">
+      <view class="schedule-time">{{item.time}}</view>
+      <view class="schedule-content">
+        <text class="schedule-title">{{item.title}}</text>
+        <text class="schedule-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-header">
+    <text class="section-title">💡 出行贴士</text>
+  </view>
+  
+  <view class="tips-list">
+    <view class="tips-item" wx:for="{{current.tips}}" wx:key="index">
+      <text class="tips-icon">{{item.icon}}</text>
+      <text class="tips-text">{{item.text}}</text>
+    </view>
+  </view>
+</view>
+
+<view class="bottom-action">
+  <view class="action-left">
+    <text class="action-price">免费规划</text>
+    <view class="action-save-btn" bindtap="toggleFavorite">
+      <text class="save-icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+      <text class="save-text">{{isFavorite ? '已收藏' : '收藏'}}</text>
+    </view>
+  </view>
+  <view class="action-btn" bindtap="shareRoute">
+    <text>📤 分享给好友</text>
+  </view>
+</view>

@@ -1,0 +1,74 @@
+<view class="route-header">
+  <view class="header-bg">
+    <image src="https://picsum.photos/750/300?route-header" class="header-img" mode="aspectFill"></image>
+    <view class="header-overlay"></view>
+  </view>
+  <view class="header-content">
+    <text class="header-title">🗺️ 长征路线规划</text>
+    <text class="header-subtitle">选择适合你的红色之旅</text>
+  </view>
+</view>
+
+<view class="filter-tabs">
+  <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+  <view class="tab-item {{activeTab === 'easy' ? 'active' : ''}}" bindtap="switchTab" data-tab="easy">初级</view>
+  <view class="tab-item {{activeTab === 'medium' ? 'active' : ''}}" bindtap="switchTab" data-tab="medium">中级</view>
+  <view class="tab-item {{activeTab === 'hard' ? 'active' : ''}}" bindtap="switchTab" data-tab="hard">高级</view>
+</view>
+
+<view class="route-list">
+  <view class="route-card" wx:for="{{filteredRoutes}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="card-left">
+      <view class="difficulty-badge {{item.level}}">
+        <text>{{item.difficulty}}</text>
+      </view>
+      <view class="route-icon">{{item.icon}}</view>
+    </view>
+    <view class="card-center">
+      <text class="route-name">{{item.name}}</text>
+      <view class="route-desc">{{item.description}}</view>
+      <view class="route-stats">
+        <view class="stat-item">
+          <text class="stat-icon">⏱️</text>
+          <text class="stat-text">{{item.duration}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-icon">🏃</text>
+          <text class="stat-text">{{item.distance}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-icon">📍</text>
+          <text class="stat-text">{{item.sites}}个景点</text>
+        </view>
+      </view>
+    </view>
+    <view class="card-right">
+      <view class="arrow">→</view>
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-title">💡 路线推荐</view>
+  <view class="recommend-card">
+    <view class="recommend-header">
+      <text class="recommend-title">今日推荐</text>
+      <text class="recommend-tag">热门</text>
+    </view>
+    <view class="recommend-content">
+      <image src="https://picsum.photos/200/150?recommend" class="recommend-img"></image>
+      <view class="recommend-info">
+        <text class="recommend-name">长征初心之旅（一日游）</text>
+        <text class="recommend-desc">最受欢迎的经典路线，重温长征出发历史</text>
+        <view class="recommend-highlights">
+          <text class="highlight">纪念园</text>
+          <text class="highlight">何屋</text>
+          <text class="highlight">东门渡口</text>
+        </view>
+      </view>
+    </view>
+    <view class="recommend-action" bindtap="goDetail" data-id="1">
+      <text>立即出发</text>
+    </view>
+  </view>
+</view>

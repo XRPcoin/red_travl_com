@@ -1,0 +1,90 @@
+<view class="activity-page">
+  <view class="page-header">
+    <text class="page-title">🎯 活动中心</text>
+    <text class="page-subtitle">线上+线下联动体验</text>
+  </view>
+
+  <view class="category-tabs">
+    <view class="tab-item {{activeTab === 'youth' ? 'active' : ''}}" bindtap="switchTab" data-tab="youth">
+      <text>👦 青少年研学</text>
+    </view>
+    <view class="tab-item {{activeTab === 'silver' ? 'active' : ''}}" bindtap="switchTab" data-tab="silver">
+      <text>👵 银发康养</text>
+    </view>
+    <view class="tab-item {{activeTab === 'team' ? 'active' : ''}}" bindtap="switchTab" data-tab="team">
+      <text>👥 公司团建</text>
+    </view>
+    <view class="tab-item {{activeTab === 'night' ? 'active' : ''}}" bindtap="switchTab" data-tab="night">
+      <text>🌙 夜间活动</text>
+    </view>
+  </view>
+
+  <view class="activity-list">
+    <view class="activity-card" wx:for="{{currentActivities}}" wx:key="id" bindtap="goToActivity" data-id="{{item.id}}">
+      <image src="{{item.image}}" class="activity-img" mode="aspectFill"></image>
+      <view class="activity-info">
+        <text class="activity-name">{{item.name}}</text>
+        <text class="activity-desc">{{item.description}}</text>
+        <view class="activity-tags">
+          <view class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="activity-status">
+          <text class="status-text">{{item.status}}</text>
+          <text class="arrow">→</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-overlay" wx:if="{{showModal}}" bindtap="closeModal"></view>
+  <view class="activity-modal" wx:if="{{showModal}}">
+    <view class="modal-header">
+      <text class="modal-title">{{selectedActivity.name}}</text>
+      <view class="modal-close" bindtap="closeModal">✕</view>
+    </view>
+    <image src="{{selectedActivity.image}}" class="modal-img" mode="aspectFill"></image>
+    <view class="modal-content">
+      <view class="section">
+        <text class="section-title">📋 活动介绍</text>
+        <text class="section-text">{{selectedActivity.detail}}</text>
+      </view>
+      <view class="section">
+        <text class="section-title">🎯 活动玩法</text>
+        <view class="play-list">
+          <view class="play-item" wx:for="{{selectedActivity.playSteps}}" wx:key="index">
+            <text class="play-num">{{index + 1}}</text>
+            <text class="play-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="section">
+        <text class="section-title">📅 活动信息</text>
+        <view class="info-row">
+          <text class="info-label">📍 地点：</text>
+          <text class="info-value">{{selectedActivity.location}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">⏰ 时间：</text>
+          <text class="info-value">{{selectedActivity.time}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">💰 费用：</text>
+          <text class="info-value">{{selectedActivity.price}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <view class="modal-btn secondary" bindtap="shareActivity">📤 分享</view>
+      <view class="modal-btn primary" bindtap="joinActivity">立即参加</view>
+    </view>
+  </view>
+
+  <view class="success-modal" wx:if="{{showSuccess}}">
+    <view class="success-content">
+      <text class="success-icon">🎉</text>
+      <text class="success-title">操作成功！</text>
+      <text class="success-text">{{successText}}</text>
+      <view class="success-btn" bindtap="closeSuccess">确定</view>
+    </view>
+  </view>
+</view>

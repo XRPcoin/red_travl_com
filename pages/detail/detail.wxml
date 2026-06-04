@@ -1,0 +1,129 @@
+<view class="detail-header">
+  <image src="{{current.img}}" class="detail-img" mode="widthFix"></image>
+  <view class="header-overlay"></view>
+  <view class="header-info">
+    <view class="tag-list">
+      <text class="tag" wx:for="{{current.tag.split(' · ')}}" wx:key="*this">{{item}}</text>
+    </view>
+    <text class="detail-title">{{current.name}}</text>
+    <view class="location-info">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{current.address}}</text>
+    </view>
+  </view>
+</view>
+
+<view class="action-bar">
+  <view class="action-item" bindtap="toggleFavorite">
+    <text class="action-icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+    <text class="action-text">{{isFavorite ? '已收藏' : '收藏'}}</text>
+  </view>
+  <view class="action-item" bindtap="share">
+    <text class="action-icon">📤</text>
+    <text class="action-text">分享</text>
+  </view>
+  <view class="action-item" bindtap="navigate">
+    <text class="action-icon">🧭</text>
+    <text class="action-text">导航</text>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-title">📖 景点介绍</view>
+  <view class="content-text">{{current.content}}</view>
+</view>
+
+<view class="section">
+  <view class="section-title">📋 基本信息</view>
+  <view class="info-grid">
+    <view class="info-item">
+      <text class="info-icon">🕒</text>
+      <view class="info-content">
+        <text class="info-label">开放时间</text>
+        <text class="info-value">{{current.time}}</text>
+      </view>
+    </view>
+    <view class="info-item">
+      <text class="info-icon">🎫</text>
+      <view class="info-content">
+        <text class="info-label">门票信息</text>
+        <text class="info-value">{{current.ticket}}</text>
+      </view>
+    </view>
+    <view class="info-item">
+      <text class="info-icon">📍</text>
+      <view class="info-content">
+        <text class="info-label">详细地址</text>
+        <text class="info-value">{{current.address}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-title">🎯 可开展活动</view>
+  <view class="activity-grid">
+    <view class="activity-item" wx:for="{{current.activity}}" wx:key="*this">
+      <text class="activity-icon">✅</text>
+      <text class="activity-text">{{item}}</text>
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-title">🎧 语音讲解</view>
+  <view class="audio-player">
+    <view class="audio-left">
+      <view class="audio-cover">
+        <view class="cover-icon">🎙️</view>
+        <view class="wave-animation" wx:if="{{isPlaying}}">
+          <view class="wave bar1"></view>
+          <view class="wave bar2"></view>
+          <view class="wave bar3"></view>
+          <view class="wave bar4"></view>
+          <view class="wave bar5"></view>
+        </view>
+      </view>
+      <view class="audio-info">
+        <text class="audio-title">{{current.name}}语音讲解</text>
+        <text class="audio-time">{{formatTime(currentTime)}} / {{formatTime(totalTime)}}</text>
+      </view>
+    </view>
+    <view class="audio-controls">
+      <view class="control-btn" bindtap="skipBackward">
+        <text>⏪</text>
+      </view>
+      <view class="play-btn" bindtap="playAudio">
+        <text>{{isPlaying ? '⏸️' : '▶️'}}</text>
+      </view>
+      <view class="control-btn" bindtap="skipForward">
+        <text>⏩</text>
+      </view>
+    </view>
+    <view class="progress-bar-wrap">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercent}}"></view>
+        <view class="progress-thumb" style="left: {{progressPercent}}"></view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-title">📸 游客相册</view>
+  <view class="photo-grid">
+    <view class="photo-item" wx:for="{{photos}}" wx:key="index" bindtap="previewPhoto" data-index="{{index}}">
+      <image src="{{item}}" class="photo-img" mode="aspectFill"></image>
+      <view class="photo-overlay">
+        <text class="preview-icon">👆 点击查看</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="bottom-bar">
+  <view class="check-btn {{isChecked ? 'checked' : ''}}" bindtap="checkIn">
+    <text class="check-icon">{{isChecked ? '✅' : '📍'}}</text>
+    <text class="check-text">{{isChecked ? '已打卡' : '立即打卡'}}</text>
+  </view>
+</view>
